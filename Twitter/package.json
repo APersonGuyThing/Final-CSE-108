@@ -1,0 +1,8 @@
+{
+  "name": "chirp",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix client install && CI=false npm --prefix client run build && npm --prefix server install",
+    "start": "node server/index.js"
+  }
+}

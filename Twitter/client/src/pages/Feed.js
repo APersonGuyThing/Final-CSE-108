@@ -5,7 +5,8 @@ export default function Feed() {
   const [posts, setPosts] = useState([]);
   const [text, setText] = useState('');
   const [error, setError] = useState('');
-  const load = useCallback(() => api('/feed').then(setPosts).catch(() => {}), []);
+  const [filter, setFilter] = useState('everyone');
+  const load = useCallback(() => api('/feed?filter=' + filter).then(setPosts).catch(() => {}), [filter]);
 
   useEffect(() => {
     load();
@@ -24,6 +25,9 @@ export default function Feed() {
         <div className="row"><small>{280 - text.length} characters left</small><button>Post</button></div>
         {error && <p className="error">{error}</p>}
       </form>
+      <div className="tabs">
+        <button className={filter === 'everyone' ? '' : 'ghost'} onClick={() => setFilter('everyone')}>Everyone</button>
+      </div>
       {posts.map((p) => (
         <article className="card" key={p.id}>
           <b>@{p.username}</b> <small>{new Date(p.created.replace(' ', 'T') + 'Z').toLocaleString()}</small>
@@ -33,7 +37,7 @@ export default function Feed() {
           </button>
         </article>
       ))}
-      {!posts.length && <p className="muted">No posts yet. Write one above, or follow people on the People page.</p>}
+      
     </>
   );
 }

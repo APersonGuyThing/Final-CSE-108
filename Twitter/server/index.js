@@ -61,7 +61,6 @@ app.get('/api/feed', auth, (req, res) => {
       (SELECT COUNT(*) FROM likes WHERE post_id = p.id) AS likes,
       EXISTS(SELECT 1 FROM likes WHERE post_id = p.id AND user_id = @me) AS liked
     FROM posts p JOIN users u ON u.id = p.user_id
-    WHERE p.user_id = @me OR p.user_id IN (SELECT followee FROM follows WHERE follower = @me)
     ORDER BY p.id DESC LIMIT 100`).all({ me: req.user.id }));
 });
 

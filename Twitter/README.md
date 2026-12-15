@@ -20,4 +20,8 @@ Free hosting tiers wipe the disk on redeploy, so SQLite data resets. For persist
 
 ## Pages
 
-Each page is its own file in `client/src/pages`, with its own URL: `/` (feed), `/people`, `/login`, `/signup`. React Router swaps pages without a full reload, and the server returns the same `index.html` for all of these URLs, so refreshing or sharing a link works.
+Features: posts with optional images, likes, following people, and a Following feed (posts from people you follow plus your own).
+
+Images are shrunk in the browser (max 1280px) and stored inside the SQLite database, so `DB_FILE` is the only thing that needs a persistent disk. Allowed types: JPG, PNG, GIF, WebP (5 MB max, checked on the server).
+
+Each page is its own file in `client/src/pages`, with its own URL: `/` (feed with Everyone / Following tabs), `/people` (follow and unfollow), `/login`, `/signup`. React Router swaps pages without a full reload, and the server returns the same `index.html` for all of these URLs, so refreshing or sharing a link works.

@@ -1,5 +1,5 @@
 {
-  "name": "chirp-server",
+  "name": "Twitter-server",
   "private": true,
   "scripts": { "start": "node index.js" },
   "dependencies": {

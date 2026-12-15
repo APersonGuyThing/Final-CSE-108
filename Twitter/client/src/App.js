@@ -3,6 +3,7 @@ import { Routes, Route, NavLink, Navigate, useNavigate } from 'react-router-dom'
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Feed from './pages/Feed';
+import People from './pages/People';
 
 
 export default function App() {
@@ -19,12 +20,14 @@ export default function App() {
         {user && (
           <nav>
             <NavLink to="/" end>Feed</NavLink>
+            <NavLink to="/people">People</NavLink>
             <button className="ghost" onClick={logout}>Log out ({user})</button>
           </nav>
         )}
       </header>
       <Routes>
         <Route path="/" element={members(<Feed />)} />
+        <Route path="/people" element={members(<People />)} />
         <Route path="/login" element={guests(<Login onAuth={setUser} />)} />
         <Route path="/signup" element={guests(<Signup onAuth={setUser} />)} />
         <Route path="*" element={<Navigate to="/" replace />} />
